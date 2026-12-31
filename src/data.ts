@@ -249,12 +249,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'symsocial',
     title: 'SymSocial',
-    tagline: 'Red social privada · PHP/Symfony · Proyecto propio desplegado',
+    tagline: 'Red social privada · PHP/Symfony · Proyecto propio, ya retirado de internet',
     description: 'Red social con landing pública, registro con activación por correo, recuperación de contraseña, feed cronológico, página Discover, perfiles con fotos, sistema de amistades y publicaciones con comentarios sin recarga de página.',
-    extendedDescription: 'Desarrollada con Symfony 7.2, Doctrine ORM 3 y MySQL 8.4. La interactividad sin recarga de página está construida con Stimulus, Turbo y AssetMapper. Autenticación reforzada con CSRF, rate limiting y Voters (PublicacionVoter, PerfilVoter). Correo transaccional SMTP mediante Brevo. Desplegada en VPS personal con Docker Compose y Caddy.',
-    status: 'In Production',
+    extendedDescription: 'Desarrollada con Symfony 7.2, Doctrine ORM 3 y MySQL 8.4. La interactividad sin recarga de página está construida con Stimulus, Turbo y AssetMapper. Autenticación reforzada con CSRF, rate limiting y Voters (PublicacionVoter, PerfilVoter). Correo transaccional SMTP mediante Brevo. Estuvo desplegada en mi VPS con Docker Compose y Caddy.',
+    status: 'Completed',
     tags: ['PHP 8.4', 'Symfony 7.2', 'Doctrine ORM', 'MySQL 8.4', 'Twig', 'Stimulus', 'Turbo', 'AssetMapper', 'Symfony Mailer', 'Docker Compose', 'Caddy', 'VPS Linux'],
-    liveUrl: 'https://social.abrahampauta.com',
     codeUrl: 'https://github.com/Impasse-AJ/red_social',
     category: 'Full Stack',
     architecture: {
