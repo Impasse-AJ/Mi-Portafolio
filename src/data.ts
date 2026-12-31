@@ -167,6 +167,7 @@ export const AI_PRODUCTS: AiProductItem[] = [
     images: [
       { src: '/proyectos/briefcite-resumen.webp', mobileSrc: '/proyectos/briefcite-cita.webp', alt: 'Resumen de un expediente en BriefCite AI, con una cita abierta y su fragmento verificado al lado', width: 1920, height: 1200 },
     ],
+    codeUrl: 'https://github.com/Impasse-AJ/BriefCite-AI',
   },
 ];
 
