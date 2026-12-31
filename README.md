@@ -2,18 +2,18 @@
 
 Portfolio profesional de Abraham Pauta, Desarrollador Web Full Stack Junior.
 
-Sitio estático construido con React, TypeScript, Vite, Tailwind CSS, lucide-react y motion/react. No usa backend, Gemini, APIs externas ni variables de entorno para funcionar.
+Sitio estático construido con React, TypeScript, Vite, Tailwind CSS, lucide-react y motion/react. No usa backend ni variables de entorno para funcionar.
 
 ## Contenido
 
-- Perfil profesional junior realista.
-- Experiencia en prácticas en ExA Formación.
-- Stack técnico organizado por áreas.
-- Productos con IA: Omazoku y BriefCite AI.
-- Otros proyectos: ExA Formación, Pokémon World Map y SymSocial.
-- Contacto sin teléfono público.
-- Modal de CV imprimible desde el navegador.
-- Metadatos SEO y Open Graph para `https://abrahampauta.com`.
+- Inicio con un circuito interactivo: cada bola es una visita real a un proyecto desplegado (carga una imagen pública suya) y muestra lo que tarda en responder.
+- Proyectos con algo que probar: repartir un ticket (Omazoku), comprobar citas (BriefCite AI) y cambiar la temperatura (Pokémon World Map). Todos los datos son ficticios.
+- Recorrido: prácticas en ExA Formación y estudios.
+- Tecnologías conectadas con los proyectos en los que se han usado.
+- Contacto sin teléfono público, y CV en PDF.
+- Modo claro y oscuro, y metadatos SEO y Open Graph para `https://abrahampauta.com`.
+
+El contenido está en `src/data.ts` y las piezas interactivas, en `src/components/juegos/`.
 
 ## Desarrollo local
 
