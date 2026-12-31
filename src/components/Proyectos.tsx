@@ -1,6 +1,7 @@
 import { ExternalLink, Github, Server, Terminal, Network, CheckCircle2, Users } from 'lucide-react';
 import { PROJECTS } from '../data.ts';
 import { motion } from 'motion/react';
+import ProductosIA from './ProductosIA.tsx';
 
 const EXA_CASE_DETAILS: Record<string, {
   area: string;
@@ -64,9 +65,11 @@ export default function Proyectos() {
         <span className="text-xs font-mono font-bold tracking-widest text-[#0891b2] dark:text-accent-cyan uppercase">proyectos</span>
         <h3 className="text-3xl font-display font-bold text-[#1d1d1f] dark:text-[#f5f5f7]">Proyectos destacados</h3>
         <p className="text-[#6e6e73] dark:text-[#a1a1a6] text-sm md:text-base max-w-2xl">
-          Plataformas desarrolladas de extremo a extremo durante mis prácticas en ExA Formación, más dos proyectos propios desplegados en VPS personal.
+          Dos productos propios con IA, las plataformas que desarrollé durante mis prácticas en ExA Formación y otros dos proyectos desplegados en mi VPS.
         </p>
       </motion.div>
+
+      <ProductosIA />
 
       {/* EXA Projects */}
       <div className="space-y-6">

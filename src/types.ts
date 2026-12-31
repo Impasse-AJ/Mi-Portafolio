@@ -53,3 +53,20 @@ export interface AcademicItem {
   status: 'Completed' | 'Current';
   description?: string;
 }
+
+export interface AiProductItem {
+  id: string;
+  title: string;
+  tagline: string;
+  status: string;
+  live: boolean;
+  accent: 'violet' | 'cyan';
+  description: string;
+  results: { value: string; label: string }[];
+  checks: string[];
+  stack: { label: string; value: string }[];
+  imageKind: 'phone' | 'screen';
+  images: { src: string; mobileSrc?: string; alt: string; width: number; height: number }[];
+  liveUrl?: string;
+  codeUrl?: string;
+}

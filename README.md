@@ -9,7 +9,8 @@ Sitio estático construido con React, TypeScript, Vite, Tailwind CSS, lucide-rea
 - Perfil profesional junior realista.
 - Experiencia en prácticas en ExA Formación.
 - Stack técnico organizado por áreas.
-- Proyecto destacado: Pokémon World Map.
+- Productos con IA: Omazoku y BriefCite AI.
+- Otros proyectos: ExA Formación, Pokémon World Map y SymSocial.
 - Contacto sin teléfono público.
 - Modal de CV imprimible desde el navegador.
 - Metadatos SEO y Open Graph para `https://abrahampauta.com`.

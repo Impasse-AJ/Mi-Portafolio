@@ -1,4 +1,4 @@
-import { ExperienceItem, ProjectItem, TechCategory, AcademicItem } from './types.ts';
+import { AiProductItem, ExperienceItem, ProjectItem, TechCategory, AcademicItem } from './types.ts';
 
 export const PERSONAL_INFO = {
   name: 'Abraham Pauta',
@@ -102,6 +102,72 @@ export const TECH_CATEGORIES: TechCategory[] = [
     iconName: 'settings',
     skills: ['Git', 'GitHub', 'Microsoft 365', 'cPanel', 'OneDrive', 'Teams', 'Android Studio']
   }
+];
+
+export const AI_PRODUCTS: AiProductItem[] = [
+  {
+    id: 'omazoku',
+    title: 'Omazoku',
+    tagline: 'Gastos de casa · App Android que lee tickets con IA',
+    status: 'Prueba interna en Google Play',
+    live: true,
+    accent: 'violet',
+    description: 'Haces una foto al ticket y la app rellena la tienda, la fecha, el total y los productos. El gasto se reparte a partes iguales, por porcentaje o producto a producto, y Omazoku calcula quién debe a quién.',
+    results: [
+      { value: '22 de 23', label: 'lecturas completadas en producción' },
+      { value: '0,02 $', label: 'de IA por ticket, aproximadamente' },
+      { value: 'Más de 1.800', label: 'pruebas automáticas entre app y servidor' },
+    ],
+    checks: [
+      'El servidor valida cada lectura antes de aceptarla.',
+      'Si la IA falla o se agota el cupo, el formulario se rellena con la lectura hecha en el propio móvil.',
+      'Comparé cuatro modelos con tickets reales y elegí el más barato que acertó las 14 líneas del más difícil.',
+    ],
+    stack: [
+      { label: 'App', value: 'Kotlin y Jetpack Compose' },
+      { label: 'Servidor', value: 'Java 21 y Spring Boot 4' },
+      { label: 'Datos', value: 'PostgreSQL 18' },
+      { label: 'IA', value: 'OpenAI (visión) y ML Kit en el móvil' },
+      { label: 'Despliegue', value: 'Docker Compose en VPS propia' },
+    ],
+    imageKind: 'phone',
+    images: [
+      { src: '/proyectos/omazoku-escanear.webp', alt: 'Omazoku escaneando el ticket de una compra de 19,80 €', width: 540, height: 1200 },
+      { src: '/proyectos/omazoku-reparto.webp', alt: 'Productos del ticket asignados a cada persona de la casa', width: 540, height: 1200 },
+      { src: '/proyectos/omazoku-saldos.webp', alt: 'Saldos de la vivienda: quién debe a quién', width: 540, height: 1200 },
+    ],
+    liveUrl: 'https://omazoku.es',
+  },
+  {
+    id: 'briefcite',
+    title: 'BriefCite AI',
+    tagline: 'Expedientes para despachos · Resúmenes de IA con fuentes',
+    status: 'Prototipo terminado, sin demo en línea',
+    live: false,
+    accent: 'cyan',
+    description: 'Reúne los documentos y el seguimiento de cada expediente, y genera un resumen en el que cada afirmación enlaza a la página y al fragmento de donde sale. La captura es de la interfaz real, con datos ficticios.',
+    results: [
+      { value: '160 de 160', label: 'citas verificadas en el caso de prueba' },
+      { value: '8 de 8', label: 'datos de referencia encontrados en ese caso' },
+      { value: '0,45 $', label: 'de IA por resumen' },
+    ],
+    checks: [
+      'El servidor comprueba que las fechas, los importes y los números de procedimiento aparezcan en el texto citado.',
+      'Lo que no se puede verificar se marca para que lo revise una persona.',
+      'Señala las diferencias entre el relato del cliente y el de la otra parte, sin tomar partido.',
+    ],
+    stack: [
+      { label: 'Interfaz', value: 'React 19 y TypeScript' },
+      { label: 'Servidor', value: 'Java 21 y Spring Boot 3' },
+      { label: 'Documentos', value: 'Python 3.12 y OCR con Tesseract' },
+      { label: 'Datos', value: 'PostgreSQL 18' },
+      { label: 'IA', value: 'Claude, con citas nativas' },
+    ],
+    imageKind: 'screen',
+    images: [
+      { src: '/proyectos/briefcite-resumen.webp', mobileSrc: '/proyectos/briefcite-cita.webp', alt: 'Resumen de un expediente en BriefCite AI, con una cita abierta y su fragmento verificado al lado', width: 1920, height: 1200 },
+    ],
+  },
 ];
 
 export const PROJECTS: ProjectItem[] = [
