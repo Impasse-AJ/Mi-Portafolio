@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "@fontsource-variable/jetbrains-mono": "^6.0.3",
     "@fontsource-variable/libre-franklin": "^6.0.3",
     "@fontsource-variable/source-serif-4": "^6.0.3",
     "@tailwindcss/vite": "^4.1.14",

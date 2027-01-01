@@ -42,7 +42,7 @@ export default function Navegacion({ onOpenCV, theme, onToggleTheme }: Props) {
   }, [open]);
 
   return (
-    <header className="header">
+    <header className="header desk">
       <div className="wrap header-row">
         <a href="#inicio" className="brand" onClick={() => setOpen(false)}>{PERSONAL_INFO.name}</a>
         <nav id="menu" className="nav" data-open={open || undefined} aria-label="Principal">

@@ -33,14 +33,14 @@ export const OMAZOKU: Project = {
 export const BRIEFCITE: Project = {
   id: 'briefcite',
   title: 'BriefCite AI',
-  status: 'Prototipo terminado, con datos ficticios',
+  status: 'Prototipo terminado, probado con un caso real',
   description: 'Resume expedientes legales y enlaza cada afirmación al fragmento exacto del que sale.',
   codeUrl: 'https://github.com/Impasse-AJ/BriefCite-AI',
   points: [
     'El servidor comprueba que las fechas, los importes y los números de procedimiento aparezcan en el texto citado.',
     'Lo que no se puede verificar se marca para que lo revise una persona.',
     'Señala las diferencias entre el relato del cliente y el de la otra parte, sin tomar partido.',
-    'En el caso de prueba: 160 de 160 citas verificadas y 8 de 8 datos de referencia encontrados, a 0,45 $ de IA por resumen.',
+    'En este caso: 160 de 160 citas verificadas y 8 de 8 datos de referencia encontrados, a 0,45 $ de IA por resumen.',
   ],
   stack: [
     { label: 'Interfaz', value: 'React 19 y TypeScript' },

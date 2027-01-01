@@ -13,7 +13,7 @@ const DOCS = 'https://github.com/Impasse-AJ/BriefCite-AI/blob/main/demo-data/cas
 const pages = (numbers: number[]) => `${numbers.length === 1 ? 'página' : 'páginas'} ${new Intl.ListFormat('es').format(numbers.map(String))}`;
 const reference = ({ short, pages: list }: Source) => (list.length ? `${short}, ${list.length === 1 ? 'p.' : 'pp.'} ${list.join(', ')}` : short);
 
-/** Réplica del lector de BriefCite AI con un resumen real del expediente ficticio de demostración. */
+/** Réplica del lector de BriefCite AI con la respuesta que dio la IA al estudiar un caso real. */
 export default function Lector() {
   const [sectionKey, setSectionKey] = useState('attention');
   const section = SECTIONS.find(({ key }) => key === sectionKey)!;
@@ -32,7 +32,7 @@ export default function Lector() {
       <div className="reader-bar">
         <strong translate="no">BriefCite<i>·</i>AI</strong>
         <span>Expediente BC-DEMO-006</span>
-        <span>DEMO · Datos ficticios</span>
+        <span>Caso real · Nombres cambiados</span>
       </div>
       <div className="reader-meta">
         <p><strong>Borrador generado por IA.</strong> Compruebe las fuentes antes de usarlo.</p>

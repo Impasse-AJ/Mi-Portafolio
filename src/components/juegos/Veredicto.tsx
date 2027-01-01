@@ -1,0 +1,27 @@
+import { useState } from 'react';
+
+type Side = 'cliente' | 'banco';
+
+/** Lo que decidió el juzgado en el caso real, para contrastarlo con lo que ordena el resumen. */
+export default function Veredicto() {
+  const [vote, setVote] = useState<Side | null>(null);
+
+  return (
+    <div className="verdict">
+      <h4>¿A quién le darías la razón?</h4>
+      <div className="verdict-votes">
+        {(['cliente', 'banco'] as const).map(side => (
+          <button key={side} type="button" aria-pressed={vote === side} onClick={() => setVote(side)}>Al {side}</button>
+        ))}
+      </div>
+      <div role="status">
+        {vote && (
+          <>
+            <p><strong>{vote === 'cliente' ? 'El juzgado pensó lo mismo.' : 'El juzgado se la dio al cliente.'}</strong> El banco tuvo que devolverle los 2.007,06 € y pagar las costas, porque no demostró que el cliente hubiera sido gravemente negligente.</p>
+            <p>La IA no leyó la sentencia. BriefCite ordena los hechos y dice de dónde sale cada uno; decidir es cosa de personas.</p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

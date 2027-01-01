@@ -4,6 +4,7 @@ import type { Project } from '../types.ts';
 import Atlas from './juegos/Atlas.tsx';
 import Lector from './juegos/Lector.tsx';
 import RepartoTicket from './juegos/RepartoTicket.tsx';
+import Veredicto from './juegos/Veredicto.tsx';
 
 function Proyecto({ project, hint, children }: { project: Project; hint: string; children: ReactNode }) {
   return (
@@ -51,8 +52,9 @@ export default function Proyectos() {
             <RepartoTicket />
             <Movil file="omazoku-saldos" alt="Omazoku con lo que debe cada persona de la casa" />
           </Proyecto>
-          <Proyecto project={BRIEFCITE} hint="Toca una referencia, como DOC-07, para leer el fragmento del que sale. Es un extracto de un resumen real de la aplicación.">
+          <Proyecto project={BRIEFCITE} hint="El caso sale de una sentencia pública de 2024 y el resumen es lo que escribió la IA al estudiarlo. Los expedientes no se publican, así que los ocho documentos están reconstruidos a partir de ella, con nombres y detalles menores inventados.">
             <Lector />
+            <Veredicto />
           </Proyecto>
           <Proyecto project={POKEMON} hint="El tiempo es el de ahora mismo y los Pokémon salen con la misma regla que en la aplicación. Pokémon es una marca de Nintendo, sin relación con este proyecto.">
             <Atlas />
