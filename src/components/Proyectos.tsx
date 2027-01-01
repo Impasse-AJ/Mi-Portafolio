@@ -1,17 +1,16 @@
 import type { ReactNode } from 'react';
 import { BRIEFCITE, OMAZOKU, POKEMON, SYMSOCIAL } from '../data.ts';
 import type { Project } from '../types.ts';
-import Citas from './juegos/Citas.tsx';
+import Atlas from './juegos/Atlas.tsx';
+import Lector from './juegos/Lector.tsx';
 import RepartoTicket from './juegos/RepartoTicket.tsx';
-import Termometro from './juegos/Termometro.tsx';
 
-function Proyecto({ project, children, extra }: { project: Project; children: ReactNode; extra?: ReactNode }) {
+function Proyecto({ project, hint, children }: { project: Project; hint: string; children: ReactNode }) {
   return (
     <article className="project" id={project.id}>
-      <div className="project-stage" data-project={project.id}>{children}</div>
-      <div className="project-text">
+      <div className="project-head">
         <h3 translate="no">{project.title}</h3>
-        <p className="project-description">{project.description}</p>
+        <p>{project.description}</p>
         <p className="soft">{project.status}</p>
         <div className="actions">
           {project.liveUrl && <a className="button" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{project.liveLabel}</a>}
@@ -20,40 +19,43 @@ function Proyecto({ project, children, extra }: { project: Project; children: Re
               aria-label={`Ver el código de ${project.title}`}>Ver el código</a>
           )}
         </div>
-        <details className="more">
-          <summary>Cómo está hecho</summary>
-          <div className="more-body">
-            <ul>{project.points.map(point => <li key={point}>{point}</li>)}</ul>
-            <dl>{project.stack.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-            {extra}
-          </div>
-        </details>
       </div>
+      <div className="stage" data-project={project.id}>{children}</div>
+      <p className="project-hint">{hint}</p>
+      <details className="more">
+        <summary>Cómo está hecho</summary>
+        <div className="more-body">
+          <ul>{project.points.map(point => <li key={point}>{point}</li>)}</ul>
+          <dl>{project.stack.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        </div>
+      </details>
     </article>
   );
 }
+
+const Movil = ({ file, alt }: { file: string; alt: string }) => (
+  <img src={`/proyectos/${file}.webp`} width={540} height={1200} loading="lazy" className="phone" alt={alt} />
+);
 
 export default function Proyectos() {
   return (
     <section id="proyectos" className="section">
       <div className="wrap">
         <div className="section-head">
-          <h2>Proyectos que puedes tocar</h2>
+          <h2>Proyectos</h2>
           <p>Omazoku y BriefCite AI los he definido, probado y desplegado dirigiendo agentes de programación, que escribieron la mayor parte del código.</p>
         </div>
         <div className="projects">
-          <Proyecto project={OMAZOKU}>
-            <img src="/proyectos/omazoku-saldos.webp" width={540} height={1200} loading="lazy" className="phone" alt="Pantalla de Omazoku con lo que debe cada persona de la casa" />
+          <Proyecto project={OMAZOKU} hint="Toca las iniciales para decidir quién paga cada producto.">
+            <Movil file="omazoku-escanear" alt="Omazoku fotografiando un ticket de la compra" />
             <RepartoTicket />
+            <Movil file="omazoku-saldos" alt="Omazoku con lo que debe cada persona de la casa" />
           </Proyecto>
-          <Proyecto project={BRIEFCITE} extra={
-            <img src="/proyectos/briefcite-resumen.webp" width={1920} height={1200} loading="lazy" className="capture" alt="Resumen de un expediente en BriefCite AI, con una cita abierta y su fragmento al lado" />
-          }>
-            <Citas />
+          <Proyecto project={BRIEFCITE} hint="Toca una referencia, como DOC-07, para leer el fragmento del que sale. Es un extracto de un resumen real de la aplicación.">
+            <Lector />
           </Proyecto>
-          <Proyecto project={POKEMON}>
-            <img src="/proyectos/pokemon-mapa.webp" width={1396} height={575} loading="lazy" className="map" alt="Mapa del mundo interactivo de Pokémon World Map" />
-            <Termometro />
+          <Proyecto project={POKEMON} hint="El tiempo es el de ahora mismo y los Pokémon salen con la misma regla que en la aplicación. Pokémon es una marca de Nintendo, sin relación con este proyecto.">
+            <Atlas />
           </Proyecto>
         </div>
         <p className="also"><strong translate="no">{SYMSOCIAL.title}</strong> {SYMSOCIAL.description}{' '}

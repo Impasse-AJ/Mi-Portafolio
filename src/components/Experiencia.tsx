@@ -21,26 +21,25 @@ export default function Experiencia() {
             <motion.div className="path-ball" style={{ top }} />
           </div>
           <article>
-            <p className="path-date">Marzo – junio de 2026</p>
+            <div><h3>Prácticas en ExA Formación</h3><p className="soft">Marzo – junio de 2026</p></div>
             <div>
-              <h3>Prácticas en ExA Formación</h3>
               <p>Desarrollé desde cero tres plataformas de datos públicos, de la extracción al despliegue. Son internas, por eso no hay enlace.</p>
               <dl className="platforms">
                 {EXA_PLATFORMS.map(({ title, text }) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
               </dl>
               <details className="more">
                 <summary>Qué hice en las prácticas</summary>
-                <div className="more-body"><ul>{EXA_TASKS.map(task => <li key={task}>{task}</li>)}</ul></div>
+                <ul>{EXA_TASKS.map(task => <li key={task}>{task}</li>)}</ul>
               </details>
             </div>
           </article>
           <article>
-            <p className="path-date">2024 – 2026</p>
-            <div><h3>Desarrollo de Aplicaciones Web (DAW)</h3><p>Grado superior en el IES Clara del Rey, Madrid.</p></div>
+            <div><h3>Desarrollo de Aplicaciones Web</h3><p className="soft">2024 – 2026</p></div>
+            <div><p>Grado superior (DAW) en el IES Clara del Rey, Madrid.</p></div>
           </article>
           <article>
-            <p className="path-date">2021</p>
-            <div><h3>Bachillerato de Ciencias</h3><p>Colegio Natividad de Nuestra Señora, Madrid.</p></div>
+            <div><h3>Bachillerato de Ciencias</h3><p className="soft">2021</p></div>
+            <div><p>Colegio Natividad de Nuestra Señora, Madrid.</p></div>
           </article>
         </div>
       </div>

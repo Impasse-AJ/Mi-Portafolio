@@ -6,14 +6,21 @@ Sitio estático construido con React, TypeScript, Vite, Tailwind CSS, lucide-rea
 
 ## Contenido
 
-- Inicio con un circuito interactivo: cada bola es una visita real a un proyecto desplegado (carga una imagen pública suya) y muestra lo que tarda en responder.
-- Proyectos con algo que probar: repartir un ticket (Omazoku), comprobar citas (BriefCite AI) y cambiar la temperatura (Pokémon World Map). Todos los datos son ficticios.
+- Inicio con un juego de reflejos contra el servidor: dos bolas salen a la vez, una la para quien juega y la otra se para cuando responde una petición real a un proyecto desplegado.
+- Proyectos con una pieza interactiva cada uno:
+  - Omazoku: repartir un ticket entre tres personas.
+  - BriefCite AI: réplica de su lector con un resumen real del expediente ficticio de demostración.
+  - Pokémon World Map: elegir un país y ver los Pokémon que salen con la temperatura de ahora.
 - Recorrido: prácticas en ExA Formación y estudios.
 - Tecnologías conectadas con los proyectos en los que se han usado.
 - Contacto sin teléfono público, y CV en PDF.
 - Modo claro y oscuro, y metadatos SEO y Open Graph para `https://abrahampauta.com`.
 
 El contenido está en `src/data.ts` y las piezas interactivas, en `src/components/juegos/`.
+
+## Datos externos
+
+El mapa pide la temperatura a [Open-Meteo](https://open-meteo.com) (o a [MET Norway](https://api.met.no) si no contesta), la bandera a [FlagCDN](https://flagcdn.com) y las ilustraciones a [PokéAPI](https://pokeapi.co) cuando se llega a esa parte de la página. El resto se genera una vez con `node scripts/datos-pokemon.mjs` a partir de Natural Earth (dominio público), PokéAPI y [world-countries](https://github.com/mledoze/countries) (ODbL). Pokémon es una marca de Nintendo, Game Freak y The Pokémon Company; este proyecto no tiene relación con ellos.
 
 ## Desarrollo local
 

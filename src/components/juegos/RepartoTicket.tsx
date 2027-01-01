@@ -7,24 +7,25 @@ const PEOPLE = [
 ];
 const PRODUCTS = [
   { name: 'Plátano de Canarias', cents: 240 },
+  { name: 'Aguacates 2 ud', cents: 200 },
   { name: 'Queso curado', cents: 350 },
+  { name: 'Brócoli', cents: 170 },
   { name: 'Huevos docena', cents: 270 },
+  { name: 'Pan de barra', cents: 120 },
   { name: 'Aceite de oliva', cents: 630 },
 ];
 const TOTAL = PRODUCTS.reduce((sum, product) => sum + product.cents, 0);
 const euros = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 
-/** Reparte en céntimos; los que sobran van a las primeras personas para que la suma cuadre siempre. */
+/** Cada producto se divide exacto (en sextos de céntimo) y solo se redondea el total, para que la suma cuadre siempre. */
 function split(shares: string[][]) {
-  const totals: Record<string, number> = { L: 0, M: 0, D: 0 };
-  PRODUCTS.forEach(({ cents }, index) => {
-    const people = shares[index];
-    const base = Math.floor(cents / people.length);
-    people.forEach((person, position) => {
-      totals[person] += base + (position < cents % people.length ? 1 : 0);
-    });
+  const exact = PEOPLE.map(({ id }) => PRODUCTS.reduce((sum, { cents }, index) => sum + (shares[index].includes(id) ? (cents * 6) / shares[index].length : 0), 0));
+  const totals = exact.map(value => Math.floor(value / 6));
+  let left = TOTAL - totals.reduce((sum, value) => sum + value, 0);
+  [0, 1, 2].sort((a, b) => (exact[b] % 6) - (exact[a] % 6)).forEach(person => {
+    if (left > 0) { totals[person] += 1; left -= 1; }
   });
-  return totals;
+  return Object.fromEntries(PEOPLE.map(({ id }, index) => [id, totals[index]]));
 }
 
 export default function RepartoTicket() {

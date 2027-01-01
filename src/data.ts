@@ -1,4 +1,4 @@
-import type { Destination, Project, ProjectId, Tech } from './types.ts';
+import type { Project, ProjectId, TechArea } from './types.ts';
 
 export const PERSONAL_INFO = {
   name: 'Abraham Pauta',
@@ -7,12 +7,6 @@ export const PERSONAL_INFO = {
   linkedin: 'https://www.linkedin.com/in/abraham-pauta',
   cv: '/cv-abraham-pauta.pdf',
 };
-
-export const DESTINATIONS: Destination[] = [
-  { id: 'omazoku', title: 'Omazoku', probe: 'https://omazoku.es/favicon.svg' },
-  { id: 'portfolio', title: 'Esta web', probe: '/favicon.svg' },
-  { id: 'pokemon', title: 'Pokémon World Map', probe: 'https://pokemon-world.es/media/pokeball-logo.png' },
-];
 
 export const OMAZOKU: Project = {
   id: 'omazoku',
@@ -67,6 +61,7 @@ export const POKEMON: Project = {
   codeUrl: 'https://github.com/Impasse-AJ/Pokemon-World',
   points: [
     'Combina un mapa interactivo con datos de países, el tiempo actual y PokéAPI.',
+    'Cada país da siempre la misma lista mientras no cambie su temperatura.',
     'Tiene registro, inicio de sesión y confirmación de la cuenta por correo.',
   ],
   stack: [
@@ -109,31 +104,51 @@ export const PROJECT_NAMES: { id: ProjectId; name: string }[] = [
   { id: 'portfolio', name: 'Esta web' },
 ];
 
-export const TECHS: Tech[] = [
-  { name: 'Java', projects: ['omazoku', 'briefcite', 'pokemon', 'exa'] },
-  { name: 'Spring Boot', projects: ['omazoku', 'briefcite', 'pokemon', 'exa'] },
-  { name: 'React', projects: ['briefcite', 'pokemon', 'exa', 'portfolio'] },
-  { name: 'TypeScript', projects: ['briefcite', 'exa', 'portfolio'] },
-  { name: 'JavaScript', projects: ['pokemon', 'symsocial'] },
-  { name: 'Vite', projects: ['briefcite', 'pokemon', 'exa', 'portfolio'] },
-  { name: 'Tailwind', projects: ['exa', 'portfolio'] },
-  { name: 'Bootstrap', projects: ['exa'] },
-  { name: 'Kotlin', projects: ['omazoku'] },
-  { name: 'Jetpack Compose', projects: ['omazoku'] },
-  { name: 'Python', projects: ['briefcite', 'exa'] },
-  { name: 'Playwright', projects: ['exa'] },
-  { name: 'BeautifulSoup', projects: ['exa'] },
-  { name: 'PHP', projects: ['symsocial'] },
-  { name: 'Symfony', projects: ['symsocial'] },
-  { name: 'PostgreSQL', projects: ['omazoku', 'briefcite'] },
-  { name: 'MySQL', projects: ['pokemon', 'exa', 'symsocial'] },
-  { name: 'MariaDB', projects: ['exa'] },
-  { name: 'Claude', projects: ['briefcite'] },
-  { name: 'OpenAI', projects: ['omazoku'] },
-  { name: 'Docker', projects: ['omazoku', 'briefcite', 'pokemon', 'exa', 'symsocial', 'portfolio'] },
-  { name: 'Caddy', projects: ['omazoku', 'pokemon', 'symsocial', 'portfolio'] },
-  { name: 'Traefik', projects: ['exa'] },
-  { name: 'Nginx', projects: ['briefcite', 'exa', 'portfolio'] },
-  { name: 'Cloudflare', projects: ['omazoku', 'pokemon', 'symsocial', 'portfolio'] },
-  { name: 'VPS Linux', projects: ['omazoku', 'pokemon', 'exa', 'symsocial', 'portfolio'] },
+export const TECH_AREAS: TechArea[] = [
+  {
+    title: 'Interfaz',
+    techs: [
+      { name: 'React', projects: ['briefcite', 'pokemon', 'exa', 'portfolio'] },
+      { name: 'TypeScript', projects: ['briefcite', 'exa', 'portfolio'] },
+      { name: 'JavaScript', projects: ['pokemon', 'symsocial'] },
+      { name: 'Vite', projects: ['briefcite', 'pokemon', 'exa', 'portfolio'] },
+      { name: 'Tailwind', projects: ['exa', 'portfolio'] },
+      { name: 'Bootstrap', projects: ['exa'] },
+      { name: 'Kotlin', projects: ['omazoku'] },
+      { name: 'Jetpack Compose', projects: ['omazoku'] },
+    ],
+  },
+  {
+    title: 'Servidor',
+    techs: [
+      { name: 'Java', projects: ['omazoku', 'briefcite', 'pokemon', 'exa'] },
+      { name: 'Spring Boot', projects: ['omazoku', 'briefcite', 'pokemon', 'exa'] },
+      { name: 'Python', projects: ['briefcite', 'exa'] },
+      { name: 'PHP', projects: ['symsocial'] },
+      { name: 'Symfony', projects: ['symsocial'] },
+      { name: 'Playwright', projects: ['exa'] },
+      { name: 'BeautifulSoup', projects: ['exa'] },
+    ],
+  },
+  {
+    title: 'Datos e IA',
+    techs: [
+      { name: 'PostgreSQL', projects: ['omazoku', 'briefcite'] },
+      { name: 'MySQL', projects: ['pokemon', 'exa', 'symsocial'] },
+      { name: 'MariaDB', projects: ['exa'] },
+      { name: 'Claude', projects: ['briefcite'] },
+      { name: 'OpenAI', projects: ['omazoku'] },
+    ],
+  },
+  {
+    title: 'Despliegue',
+    techs: [
+      { name: 'Docker', projects: ['omazoku', 'briefcite', 'pokemon', 'exa', 'symsocial', 'portfolio'] },
+      { name: 'Caddy', projects: ['omazoku', 'pokemon', 'symsocial', 'portfolio'] },
+      { name: 'Nginx', projects: ['briefcite', 'exa', 'portfolio'] },
+      { name: 'Traefik', projects: ['exa'] },
+      { name: 'Cloudflare', projects: ['omazoku', 'pokemon', 'symsocial', 'portfolio'] },
+      { name: 'VPS Linux', projects: ['omazoku', 'pokemon', 'exa', 'symsocial', 'portfolio'] },
+    ],
+  },
 ];

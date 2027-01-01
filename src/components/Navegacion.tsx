@@ -51,13 +51,15 @@ export default function Navegacion({ onOpenCV, theme, onToggleTheme }: Props) {
           ))}
           <button type="button" className="nav-cv" onClick={() => { setOpen(false); onOpenCV(); }}>Ver CV</button>
         </nav>
-        <button type="button" className="icon-button" onClick={onToggleTheme} aria-label={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}>
-          {theme === 'light' ? <Moon size={20} aria-hidden="true" /> : <Sun size={20} aria-hidden="true" />}
-        </button>
-        <button type="button" className="icon-button menu-button" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-          onClick={() => setOpen(current => !current)}>
-          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
-        </button>
+        <div className="header-tools">
+          <button type="button" className="icon-button" onClick={onToggleTheme} aria-label={theme === 'light' ? 'Activar modo oscuro' : 'Activar modo claro'}>
+            {theme === 'light' ? <Moon size={20} aria-hidden="true" /> : <Sun size={20} aria-hidden="true" />}
+          </button>
+          <button type="button" className="icon-button menu-button" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            onClick={() => setOpen(current => !current)}>
+            {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          </button>
+        </div>
       </div>
     </header>
   );
