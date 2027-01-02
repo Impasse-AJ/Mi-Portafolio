@@ -5,7 +5,7 @@ export const PERSONAL_INFO = {
   email: 'abraham-paula@hotmail.com',
   github: 'https://github.com/Impasse-AJ',
   linkedin: 'https://www.linkedin.com/in/abraham-pauta',
-  cv: '/cv-abraham-pauta.pdf',
+  cv: '/cv-abraham-pauta.pdf?v=2027-01-02',
 };
 
 export const OMAZOKU: Project = {
