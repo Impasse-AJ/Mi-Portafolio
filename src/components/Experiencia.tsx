@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { EXA_PLATFORMS, EXA_TASKS } from '../data.ts';
 
-/** Prácticas y formación, con la bola que baja por la línea al hacer scroll. */
+/** Del bachillerato a las prácticas, con la bola que baja por la línea al hacer scroll. */
 export default function Experiencia() {
   const track = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -21,6 +21,14 @@ export default function Experiencia() {
             <motion.div className="path-ball" style={{ top }} />
           </div>
           <article>
+            <div><h3>Bachillerato de Ciencias</h3><p className="soft">2021</p></div>
+            <div><p>Colegio Natividad de Nuestra Señora, Madrid.</p></div>
+          </article>
+          <article>
+            <div><h3>Desarrollo de Aplicaciones Web</h3><p className="soft">2024 – 2026</p></div>
+            <div><p>Grado superior (DAW) en el IES Clara del Rey, Madrid.</p></div>
+          </article>
+          <article>
             <div><h3>Prácticas en ExA Formación</h3><p className="soft">Marzo – junio de 2026</p></div>
             <div>
               <p>Desarrollé desde cero tres plataformas de datos públicos, de la extracción al despliegue. Son internas, por eso no hay enlace.</p>
@@ -32,14 +40,6 @@ export default function Experiencia() {
                 <ul>{EXA_TASKS.map(task => <li key={task}>{task}</li>)}</ul>
               </details>
             </div>
-          </article>
-          <article>
-            <div><h3>Desarrollo de Aplicaciones Web</h3><p className="soft">2024 – 2026</p></div>
-            <div><p>Grado superior (DAW) en el IES Clara del Rey, Madrid.</p></div>
-          </article>
-          <article>
-            <div><h3>Bachillerato de Ciencias</h3><p className="soft">2021</p></div>
-            <div><p>Colegio Natividad de Nuestra Señora, Madrid.</p></div>
           </article>
         </div>
       </div>

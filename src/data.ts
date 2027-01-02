@@ -55,14 +55,14 @@ export const POKEMON: Project = {
   id: 'pokemon',
   title: 'Pokémon World Map',
   status: 'Proyecto final de DAW, desplegado',
-  description: 'Eliges un país y ves qué Pokémon encajan con la temperatura que hace ahora mismo en su capital.',
+  description: 'Eliges un país y ves qué Pokémon encajan con la temperatura que hace allí ahora mismo.',
   liveUrl: 'https://pokemon-world.es',
   liveLabel: 'Explorar el mapa',
   codeUrl: 'https://github.com/Impasse-AJ/Pokemon-World',
   points: [
     'Combina un mapa interactivo con datos de países, el tiempo actual y PokéAPI.',
     'Cada país da siempre la misma lista mientras no cambie su temperatura.',
-    'Tiene registro, inicio de sesión y confirmación de la cuenta por correo.',
+    'El servidor incluye registro, inicio de sesión y confirmación por correo, aunque el mapa ya se abre sin cuenta.',
   ],
   stack: [
     { label: 'Interfaz', value: 'React y Vite' },
