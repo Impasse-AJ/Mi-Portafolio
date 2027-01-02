@@ -44,7 +44,7 @@ export default function Proyectos() {
       <div className="wrap">
         <div className="section-head">
           <h2>Proyectos</h2>
-          <p>Omazoku y BriefCite AI los he definido, probado y desplegado dirigiendo agentes de programación, que escribieron la mayor parte del código.</p>
+          <p>Omazoku y BriefCite AI los he desarrollado dirigiendo agentes de programación: yo definí el producto, revisé y probé cada entrega y los desplegué en mi servidor.</p>
         </div>
         <div className="projects">
           <Proyecto project={OMAZOKU} hint="Toca las iniciales para decidir quién paga cada producto.">
