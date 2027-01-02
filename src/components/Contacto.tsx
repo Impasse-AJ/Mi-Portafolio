@@ -21,7 +21,7 @@ export default function Contacto({ onOpenCV }: { onOpenCV: () => void }) {
   };
 
   return (
-    <footer id="contacto" className="contact desk">
+    <footer id="contacto" className="contact desk foot">
       <div className="wrap">
         <h2>¿Trabajamos juntos?</h2>
         <p>Escríbeme y te respondo por correo o LinkedIn.</p>

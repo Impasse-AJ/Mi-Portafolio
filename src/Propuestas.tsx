@@ -1,12 +1,12 @@
 /** Barra para comparar opciones. Solo existe mientras se decide el diseño: no se publica. */
-export const INICIOS = [['disco', 'Disco'], ['consola', 'Consola'], ['salto', 'Salto']] as const;
-export const COLORES = [['marino', 'Marino y verde'], ['gris', 'Gris y blanco']] as const;
+export const INICIOS = [['marea', 'Marea'], ['mosaico', 'Mosaico'], ['ritmo', 'Ritmo'], ['rayos', 'Rayos X']] as const;
+export const COLORES = [['aguamarina', 'Aguamarina'], ['aqua', 'Aqua']] as const;
 
 export type Opciones = { inicio: string; color: string };
 
 export const leerOpciones = (): Opciones => {
   const query = new URLSearchParams(location.search);
-  const options = { inicio: query.get('inicio') ?? 'disco', color: query.get('color') ?? 'marino' };
+  const options = { inicio: query.get('inicio') ?? 'marea', color: query.get('color') ?? 'aguamarina' };
   document.documentElement.dataset.color = options.color;
   return options;
 };
