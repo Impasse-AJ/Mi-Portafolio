@@ -25,9 +25,10 @@
   --foot-soft: #33446a;
   --foot-line: #6bdcb8;
   --water-back: #c2f6e5;
-  --water-top: #66f1c2;
-  --water-mid: #38e3ba;
-  --water-deep: #06d4b2;
+  --water-mid: #66dad5;
+  --water-deep: #02bcc5;
+  --water-film: rgb(10 236 159 / 0.5);
+  --water-crest: rgb(255 255 255 / 0.6);
   --water-drop: #4fe6bb;
   --stage-omazoku: #e3dbf5;
   --stage-briefcite: #dfe4ec;
@@ -48,9 +49,10 @@
   --foot-soft: #a6b3ca;
   --foot-line: #35445f;
   --water-back: #1d4f55;
-  --water-top: #35b892;
-  --water-mid: #1d9679;
-  --water-deep: #0d7561;
+  --water-mid: #042a34;
+  --water-deep: #000e1a;
+  --water-film: rgb(40 200 160 / 0.5);
+  --water-crest: rgb(190 255 232 / 0.55);
   --water-drop: #66f1c2;
   --stage-omazoku: #2f2550;
   --stage-briefcite: #1f2b43;
@@ -108,6 +110,8 @@
   .tide-block { width: 100%; display: grid; grid-template-rows: auto 1fr; margin-top: clamp(1.5rem, 4vh, 2.5rem); }
   .tide-hint { padding-inline: 1.1rem; color: var(--soft); text-align: center; text-wrap: balance; }
   .tide { position: relative; min-height: clamp(19rem, 46vh, 32rem); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  /* Nada del mar se sale por debajo; por arriba sí, para poder lanzar los barcos. */
+  .tide { clip-path: inset(-100vh 0 0); }
   .tide canvas { position: absolute; left: 0; width: 100%; pointer-events: none; }
   .tide-drift { position: absolute; left: 0; max-width: none; pointer-events: none; will-change: transform; animation: drift 26s linear infinite; }
   .tide-drift[data-layer="back"] { top: calc(60% - 30px); height: calc(40% + 30px); fill: var(--water-back); --period: 520px; animation-duration: 15s; animation-direction: reverse; }
@@ -209,7 +213,7 @@
   .reader-quote { padding-block: 0.9rem; border-top: 1px solid var(--r-rule); }
   .reader-origin + .reader-quote { margin-top: 0.7rem; }
   .reader-quote blockquote { font: 400 0.96rem/1.55 "Source Serif 4 Variable", Georgia, serif; overflow-wrap: anywhere; }
-  .reader-quote p { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.45rem; font-weight: 500; font-size: 0.8125rem; color: var(--r-ok); }
+  .reader-check { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.45rem; font-weight: 500; font-size: 0.8125rem; color: var(--r-ok); }
 
   .verdict { display: grid; justify-items: center; gap: 0.9rem; max-width: 46rem; margin: clamp(1.5rem, 3vw, 2.25rem) auto 0; text-align: center; }
   .verdict h4 { font-size: 1.45rem; font-weight: 750; letter-spacing: -0.02em; }

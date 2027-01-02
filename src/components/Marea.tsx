@@ -2,9 +2,8 @@ import { useEffect, useRef, type PointerEvent } from 'react';
 
 const STEP = 8;
 const GRAVITY = 1500;
-/** Alto de la franja donde se mueve la superficie: por encima y por debajo del nivel del agua. */
+/** Lo más que puede levantarse una ola sobre el nivel del agua. */
 const CREST = 130;
-const TROUGH = 34;
 
 interface Floater {
   element: HTMLElement;
@@ -18,6 +17,8 @@ interface Floater {
   speedY: number;
   spin: number;
   wet: boolean;
+  /** Recién soltado bajo el agua: sube sin freno y salta. */
+  rising: boolean;
 }
 
 // Son imágenes porque Firefox redibuja un SVG entero cada vez que gira.
@@ -36,7 +37,7 @@ const Drift = ({ name, period, rise }: { name: string; period: number; rise: num
   <svg className="tide-drift" data-layer={name} width="4400" height="900" aria-hidden="true"><path d={wave(period, rise)} /></svg>
 );
 
-/** Barcos de papel hechos con un ticket, un expediente y un mapa, flotando en agua que responde. */
+/** Barcos de papel hechos con un ticket, un expediente y un mapa, flotando en agua transparente que responde. */
 export default function Marea() {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -52,6 +53,9 @@ export default function Marea() {
     const i = Math.floor(place);
     return level + waves[i] + ((waves[i + 1] ?? waves[i]) - waves[i]) * (place - i);
   };
+
+  /** Lo más abajo que puede estar un barco sin salirse del mar. */
+  const deepest = (boat: Floater) => Math.max(sea.current.level, sea.current.height - boat.height * 0.5 - 10);
 
   /** Empuja el agua alrededor de un punto. */
   const push = (x: number, amount: number, radius: number) => {
@@ -72,7 +76,7 @@ export default function Marea() {
     const state = sea.current;
     const element = box.current!;
     const pen = canvas.current!.getContext('2d')!;
-    const colors = { water: '', drop: '' };
+    const colors = { water: '', crest: '', drop: '' };
     calm.current = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const moveWater = (time: number, seconds: number) => {
@@ -112,7 +116,7 @@ export default function Marea() {
         const arm = side * boat.width;
         const x = boat.x + arm * Math.cos(boat.angle);
         const bottom = boat.y + arm * Math.sin(boat.angle) + boat.height * 0.5;
-        const depth = Math.max(0, Math.min(1, (bottom - surface(x)) / (boat.height * 0.3)));
+        const depth = Math.max(0, Math.min(1, (bottom - surface(x)) / (boat.height * 0.4)));
         under += depth / 3;
         const lift = (depth * 2.5 * GRAVITY) / 3;
         boat.speedY -= lift * seconds;
@@ -122,13 +126,14 @@ export default function Marea() {
         const wet = Math.min(1, under * 2);
         boat.speedX -= boat.speedX * 1.5 * wet * seconds;
         // Al subir se frena más que al bajar: si no, el agua los escupe y no paran de rebotar.
-        boat.speedY -= boat.speedY * (boat.speedY < 0 ? 16 : 10) * wet * seconds;
+        boat.speedY -= boat.speedY * (boat.rising ? 1.5 : boat.speedY < 0 ? 16 : 10) * wet * seconds;
         boat.spin -= (boat.spin * 9 + boat.angle * 9) * wet * seconds;
         push(boat.x, boat.speedY * 1.2 * seconds * wet, boat.width * 0.6);
         push(boat.x + Math.sign(boat.speedX) * boat.width * 0.4, -Math.abs(boat.speedX) * 1.1 * seconds * wet, boat.width * 0.35);
       } else boat.spin -= boat.angle * 5 * seconds;
-      if (under > 0 && !boat.wet && boat.speedY > 240) splash(boat.x, Math.min(380, boat.speedY * 0.45));
+      if (under > 0 !== boat.wet && Math.abs(boat.speedY) > 240) splash(boat.x, Math.min(380, Math.abs(boat.speedY) * 0.45));
       boat.wet = under > 0;
+      if (!boat.wet || boat.speedY > 60) boat.rising = false;
       boat.x += boat.speedX * seconds;
       boat.y += boat.speedY * seconds;
       boat.angle = Math.max(-1.1, Math.min(1.1, boat.angle + boat.spin * seconds));
@@ -137,7 +142,10 @@ export default function Marea() {
         boat.x = Math.max(edge, Math.min(state.width - edge, boat.x));
         boat.speedX *= -0.5;
       }
-      if (boat.y > state.height + 20) boat.y = state.height + 20;
+      if (boat.y > deepest(boat)) {
+        boat.y = deepest(boat);
+        boat.speedY = Math.min(0, boat.speedY);
+      }
     };
 
     const separate = (seconds: number) => {
@@ -154,7 +162,7 @@ export default function Marea() {
       }
     };
 
-    // El lienzo solo cubre la franja de la superficie; las demás capas son SVG que mueve el CSS.
+    // El lienzo es el agua transparente que pasa por delante; las capas del fondo son SVG que mueve el CSS.
     const draw = (seconds: number) => {
       const { width, waves, boats } = state;
       for (const boat of boats) boat.element.style.transform = `translate3d(${boat.x - boat.width / 2}px, ${boat.y - boat.height / 2}px, 0) rotate(${boat.angle}rad)`;
@@ -166,6 +174,12 @@ export default function Marea() {
       pen.lineTo(width, CREST + state.height);
       pen.fillStyle = colors.water;
       pen.fill();
+      pen.beginPath();
+      pen.moveTo(0, CREST + waves[0]);
+      for (let i = 1; i < waves.length - 1; i += 2) pen.quadraticCurveTo(i * STEP, CREST + waves[i], (i + 1) * STEP, CREST + waves[i + 1]);
+      pen.strokeStyle = colors.crest;
+      pen.lineWidth = 3;
+      pen.stroke();
       if (!state.drops.length) return;
       pen.fillStyle = colors.drop;
       pen.beginPath();
@@ -190,7 +204,7 @@ export default function Marea() {
       if (columns !== state.waves.length) Object.assign(state, { waves: new Float32Array(columns), speeds: new Float32Array(columns) });
       Object.assign(state, { width, height, level });
       const ratio = Math.min(1.6, devicePixelRatio);
-      const band = CREST + Math.round(height * 0.13) + TROUGH;
+      const band = CREST + height - level;
       canvas.current!.width = Math.round(width * ratio);
       canvas.current!.height = Math.round(band * ratio);
       canvas.current!.style.cssText = `top:${level - CREST}px;height:${band}px`;
@@ -204,17 +218,19 @@ export default function Marea() {
           x: previous && !first ? Math.min(previous.x, width) : home * width,
           // Al entrar caen al agua uno detrás de otro; sin movimiento, ya están en su sitio.
           y: previous && !first ? previous.y : calm.current ? level : -boat.offsetHeight * (0.6 + i * (narrow ? 0.9 : 1.3)),
-          angle: 0, speedX: 0, speedY: 0, spin: calm.current ? 0 : (i % 2 ? 1 : -1) * 0.6, wet: false,
+          angle: 0, speedX: 0, speedY: 0, spin: calm.current ? 0 : (i % 2 ? 1 : -1) * 0.6, wet: false, rising: false,
         };
       });
-      draw(0);
+      paint();
     };
 
     const paint = () => {
+      if (!state.width) return;
       const styles = getComputedStyle(element);
-      colors.water = styles.getPropertyValue('--water-top').trim();
+      colors.water = styles.getPropertyValue('--water-film').trim();
+      colors.crest = styles.getPropertyValue('--water-crest').trim();
       colors.drop = styles.getPropertyValue('--water-drop').trim();
-      if (state.width) draw(0);
+      draw(0);
     };
 
     let request = 0;
@@ -246,7 +262,6 @@ export default function Marea() {
       request = requestAnimationFrame(loop);
     });
     const theme = new MutationObserver(paint);
-    paint();
     size.observe(element);
     visible.observe(element);
     theme.observe(document.documentElement, { attributeFilter: ['class'] });
@@ -284,8 +299,13 @@ export default function Marea() {
     if (grip && grip.id === event.pointerId) {
       grip.moved += Math.hypot(event.movementX, event.movementY);
       if (grip.moved > 8) dragged.current = true;
-      grip.x = point.x + grip.dx;
+      const { level, width } = sea.current;
+      const edge = grip.boat.width * 0.42;
+      grip.x = Math.max(edge, Math.min(width - edge, point.x + grip.dx));
       grip.y = point.y + grip.dy;
+      // Bajo el agua cuesta cada vez más hundirlo y nunca pasa del fondo.
+      const room = deepest(grip.boat) - level;
+      if (grip.y > level) grip.y = level + room * (1 - Math.exp((level - grip.y) / Math.max(1, room)));
       return;
     }
     // Pasar el ratón por la superficie hace ondas.
@@ -295,15 +315,19 @@ export default function Marea() {
 
   const release = (event: PointerEvent<HTMLElement>) => {
     if (held.current?.id !== event.pointerId) return;
-    delete held.current.boat.element.dataset.held;
+    const { boat } = held.current;
+    delete boat.element.dataset.held;
+    boat.rising = dragged.current && boat.y > sea.current.level + boat.height * 0.15;
     held.current = null;
   };
 
   return (
     <div className="tide-block">
-      <p className="tide-hint">Coge un barco y lánzalo al agua. Si solo lo tocas, te lleva al proyecto.</p>
+      <p className="tide-hint">Lanza un barco al aire, o húndelo y suéltalo. Si solo lo tocas, te lleva al proyecto.</p>
       <div className="tide" ref={box} onPointerMove={move} onPointerDown={event => { if (!(event.target as Element).closest('.boat')) splash(place(event).x, 480); }}>
         <Drift name="back" period={520} rise={11} />
+        <Drift name="mid" period={640} rise={10} />
+        <Drift name="deep" period={800} rise={8} />
         {FLOATERS.map(({ href, label, home, image, width, height }) => (
           <a key={href} className="boat" href={href} aria-label={label} data-home={home} data-kind={image} draggable={false}
             onPointerDown={grab} onPointerUp={release} onPointerCancel={release} onClick={event => { if (dragged.current) event.preventDefault(); dragged.current = false; }}>
@@ -311,8 +335,6 @@ export default function Marea() {
           </a>
         ))}
         <canvas ref={canvas} aria-hidden="true" />
-        <Drift name="mid" period={640} rise={10} />
-        <Drift name="deep" period={800} rise={8} />
       </div>
     </div>
   );

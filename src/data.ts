@@ -39,8 +39,8 @@ export const BRIEFCITE: Project = {
   points: [
     'El servidor comprueba que las fechas, los importes y los números de procedimiento aparezcan en el texto citado.',
     'Lo que no se puede verificar se marca para que lo revise una persona.',
-    'Señala las diferencias entre el relato del cliente y el de la otra parte, sin tomar partido.',
-    'En este caso: 160 de 160 citas verificadas y 8 de 8 datos de referencia encontrados, a 0,45 $ de IA por resumen.',
+    'Señala las contradicciones sin tomar partido. En esta sentencia vio que un párrafo dice Unicaja donde otro dice Ibercaja.',
+    'En este caso: 116 de 116 citas localizadas en la sentencia, 3 frases marcadas para revisar y 0,61 $ de IA.',
   ],
   stack: [
     { label: 'Interfaz', value: 'React 19 y TypeScript' },

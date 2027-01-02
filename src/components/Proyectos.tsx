@@ -52,7 +52,7 @@ export default function Proyectos() {
             <RepartoTicket />
             <Movil file="omazoku-saldos" alt="Omazoku con lo que debe cada persona de la casa" />
           </Proyecto>
-          <Proyecto project={BRIEFCITE} hint="El caso sale de una sentencia pública de 2024 y el resumen es lo que escribió la IA al estudiarlo. Los expedientes no se publican, así que los ocho documentos están reconstruidos a partir de ella, con nombres y detalles menores inventados.">
+          <Proyecto project={BRIEFCITE} hint="Es lo que escribió la IA al estudiar una sentencia real del Tribunal Supremo, que publica los nombres de las partes ya cambiados. He quitado las cuatro frases que nombran a abogados y magistrados.">
             <Lector />
             <Veredicto />
           </Proyecto>
