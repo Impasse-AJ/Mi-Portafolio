@@ -44,5 +44,5 @@ groups.splice(1, 0, { key: 'attention', title: 'Puntos de atención', statements
 const output = { verified: citas.filter(({ verified }) => verified).length, review: all.filter(needsReview).length, sections: groups };
 const names = JSON.stringify(output).match(/Guerrero|Ballarín|Utrilla|Marqués|Almenar|Sarazá|Sancho|Vela Torres|Ávila/g);
 if (names) throw new Error(`Quedan nombres de profesionales: ${names}`);
-await writeFile(new URL('../src/datos/briefcite.json', import.meta.url), JSON.stringify(output));
+await writeFile(new URL('../src/datos/briefcite.json', import.meta.url), JSON.stringify(output).replace(/S\.A\.\.(?!\.)/g, 'S.A.'));
 console.log(output.verified, 'citas verificadas,', output.review, 'por revisar,', groups.map(g => `${g.key} ${g.statements.length}`).join(', '));
